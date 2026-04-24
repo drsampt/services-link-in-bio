@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Top Performance PT — Find Your Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #e0c070;
+    --black: #080808;
+    --surface: #121212;
+    --card: #1a1a1a;
+    --border: #252525;
+    --text: #e2e2e2;
+    --muted: #777;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    padding: 52px 24px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Diagonal gold accent bar */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Radial glow behind logo */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    width: 280px; height: 180px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-handle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 320px;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tagline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 6px 18px;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 24px;
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    padding: 0 24px;
+    margin-bottom: 4px;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.05s forwards;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 0 24px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.1s forwards;
+  }
+
+  /* ─── ENTRY CARDS ─── */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 24px;
+  }
+
+  .entry-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.45s ease forwards;
+    text-decoration: none;
+  }
+
+  .entry-card:nth-child(1) { animation-delay: 0.15s; }
+  .entry-card:nth-child(2) { animation-delay: 0.25s; }
+  .entry-card:nth-child(3) { animation-delay: 0.35s; }
+
+  .entry-card:hover, .entry-card:active {
+    border-color: var(--gold);
+    background: #1e1c14;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #1f1c10;
+    border: 1px solid #3a2e0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-body {}
+
+  .card-path {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 21px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .card-trigger {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .card-sharp {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 24px 24px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.4s forwards;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ─── FORK SECTION ─── */
+  .fork-intro {
+    padding: 0 24px 20px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.45s forwards;
+  }
+
+  .fork-intro-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .fork-intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .fork-intro-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PT completion pill */
+  .pt-complete-pill {
+    margin: 0 24px 16px;
+    background: #110f08;
+    border: 1px solid #3a2e0f;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.5s forwards;
+  }
+
+  .pt-pill-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .pt-pill-body {}
+
+  .pt-pill-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .pt-pill-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .pt-pill-checks {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pt-pill-check {
+    font-size: 11px;
+    color: #5a8a5a;
+    font-weight: 500;
+  }
+
+  /* Fork visual */
+  .fork-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.55s forwards;
+  }
+
+  .fork-down {
+    width: 2px;
+    height: 20px;
+    background: var(--gold);
+    opacity: 0.35;
+  }
+
+  .fork-h {
+    width: 60%;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.35;
+  }
+
+  .fork-question-badge {
+    margin: 8px 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--black);
+    border: 1px solid #3a2e0f;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .fork-drops {
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
+  }
+
+  .fork-drop {
+    width: 2px;
+    height: 20px;
+    background: var(--gold);
+    opacity: 0.35;
+  }
+
+  /* Route cards */
+  .route-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 24px;
+  }
+
+  .route-card {
+    border-radius: 10px;
+    padding: 18px 14px;
+    border: 1.5px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .route-card:nth-child(1) { animation-delay: 0.6s; }
+  .route-card:nth-child(2) { animation-delay: 0.7s; }
+
+  .route-coaching { background: #0d0d13; border-color: #1e1e38; }
+  .route-maintenance { background: #0b110b; border-color: #1b3a1b; }
+
+  .route-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  .route-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .route-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .route-sharp {
+    font-size: 11.5px;
+    color: #666;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .route-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .route-item {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .route-item::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 9px;
+    top: 2px;
+  }
+
+  .route-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+
+  .route-price span {
+    font-size: 13px;
+    opacity: 0.6;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* ─── DISTINCTION CALLOUT ─── */
+  .distinction {
+    margin: 16px 24px 0;
+    background: #0f0f0f;
+    border: 1px solid #252525;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.75s forwards;
+  }
+
+  .distinction-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .distinction-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    margin: 32px 24px 0;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.8s forwards;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-bottom: 10px;
+  }
+
+  .cta-btn:active { transform: scale(0.98); background: var(--gold-light); }
+
+  .cta-btn-secondary {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1.5px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.2s;
+    opacity: 0.7;
+  }
+
+  .cta-note {
+    font-size: 11px;
+    color: #444;
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 40px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.85s forwards;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .footer-cred {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-handle {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero staggered animation */
+  .hero-handle  { opacity: 0; animation: fadeUp 0.5s ease 0s forwards; }
+  .hero-title   { opacity: 0; animation: fadeUp 0.5s ease 0.08s forwards; }
+  .hero-sub     { opacity: 0; animation: fadeUp 0.5s ease 0.14s forwards; }
+  .hero-tagline { opacity: 0; animation: fadeUp 0.5s ease 0.2s forwards; }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-handle">@top_performance_pt · Denver, CO</div>
+    <h1 class="hero-title">Rehab That<br><span>Looks Like</span><br>Training</h1>
+    <p class="hero-sub">PT built for powerlifters and barbell athletes. You never stop lifting. We figure out how to keep you moving forward.</p>
+    <div class="hero-tagline">Find Your Level of Support</div>
+  </div>
+
+  <!-- SECTION: WHERE ARE YOU NOW -->
+  <div class="section-label">Step 1</div>
+  <div class="section-title">Where Are You Right Now?</div>
+  <p class="section-desc">Pick the description that fits and see the right path forward.</p>
+
+  <div class="cards">
+
+    <!-- Path A -->
+    <div class="entry-card">
+      <div class="card-icon">🔴</div>
+      <div class="card-body">
+        <div class="card-path">Path A</div>
+        <div class="card-title">Physical Therapy</div>
+        <div class="card-trigger">"Something hurts and it's affecting my training or daily life."</div>
+        <div class="card-sharp">You need a diagnosis, a clinical plan, and hands-on treatment. This is where PT starts.</div>
+      </div>
+    </div>
+
+    <!-- Path B -->
+    <div class="entry-card">
+      <div class="card-icon">🟡</div>
+      <div class="card-body">
+        <div class="card-path">Path B</div>
+        <div class="card-title">Performance Coaching</div>
+        <div class="card-trigger">"I can train, but something keeps flaring up when weight gets heavy."</div>
+        <div class="card-sharp">You need clinical programming — structured support that keeps you training without the reset cycle.</div>
+      </div>
+    </div>
+
+    <!-- Path C -->
+    <div class="entry-card">
+      <div class="card-icon">🟢</div>
+      <div class="card-body">
+        <div class="card-path">Path C</div>
+        <div class="card-title">Wellness & Recovery</div>
+        <div class="card-trigger">"Nothing is injured. I just feel beat up and want to recover better."</div>
+        <div class="card-sharp">Targeted sessions to feel better, move better, and recover faster between training days. Not PT — maintenance.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">After Physical Therapy</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- FORK SECTION -->
+  <div class="fork-intro">
+    <div class="fork-intro-label">When PT Is Done</div>
+    <div class="fork-intro-title">Two Routes Forward</div>
+    <p class="fork-intro-desc">When pain is under control and training is back on track, PT ends. Choose the level of ongoing support that fits your situation.</p>
+  </div>
+
+  <!-- PT complete pill -->
+  <div class="pt-complete-pill">
+    <div class="pt-pill-icon">✅</div>
+    <div class="pt-pill-body">
+      <div class="pt-pill-label">Plan of Care Complete</div>
+      <div class="pt-pill-title">Physical Therapy — Done</div>
+      <div class="pt-pill-checks">
+        <span class="pt-pill-check">✓ Pain resolved</span>
+        <span class="pt-pill-check">✓ Back under the bar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fork visual -->
+  <div class="fork-visual">
+    <div class="fork-down"></div>
+    <div class="fork-question-badge">Which fits you?</div>
+    <div class="fork-h"></div>
+    <div class="fork-drops">
+      <div class="fork-drop"></div>
+      <div class="fork-drop"></div>
+    </div>
+  </div>
+
+  <!-- Route cards -->
+  <div class="route-cards">
+
+    <div class="route-card route-coaching">
+      <div class="route-badge">Route A</div>
+      <div class="route-tag">Remote Only</div>
+      <div class="route-title">Performance Coaching</div>
+      <div class="route-sharp">Programming built by a PT. No in-person visits needed.</div>
+      <div class="route-items">
+        <div class="route-item">Custom training program</div>
+        <div class="route-item">Monthly updates</div>
+        <div class="route-item">Video form review</div>
+        <div class="route-item">Messaging support</div>
+      </div>
+      <div class="route-price">$249<span>/mo</span></div>
+    </div>
+
+    <div class="route-card route-maintenance">
+      <div class="route-badge">Route B</div>
+      <div class="route-tag">In-Person + Remote</div>
+      <div class="route-title">Maintenance Membership</div>
+      <div class="route-sharp">Monthly PT sessions. Your PT is in the room every month.</div>
+      <div class="route-items">
+        <div class="route-item">60-min PT tune-up</div>
+        <div class="route-item">30-min recovery session</div>
+        <div class="route-item">Dry needling, cupping, IASTM</div>
+        <div class="route-item">Program + HEP updates</div>
+      </div>
+      <div class="route-price">$330<span>/mo</span></div>
+    </div>
+
+  </div>
+
+  <!-- Distinction callout -->
+  <div class="distinction">
+    <div class="distinction-label">The difference</div>
+    <p class="distinction-text">Coaching is remote programming with clinical thinking behind it. The Membership is in-person PT treatment every month. Same provider — different level of access.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-title">Not Sure Where to Start?</div>
+    <p class="cta-sub">Book a free discovery call. We will figure out the right fit together in 15 minutes.</p>
+    <a href="https://l.bttr.to/WbxTX" class="cta-btn" target="_blank" rel="noopener">Book a Free Discovery Call</a>
+    <a href="https://l.bttr.to/VBM4z" class="cta-btn-secondary" target="_blank" rel="noopener">Book an Initial Evaluation</a>
+    <p class="cta-note">All sessions are one-on-one. Concierge, mobile, or in-gym.<br>Denver, CO · Cash-based · No insurance required.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-name">Dr. Sam Englander</div>
+    <div class="footer-cred">PT, DPT · Top Performance Physical Therapy</div>
+    <div class="footer-handle">@top_performance_pt</div>
+  </div>
+
+</body>
+</html>

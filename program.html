@@ -67,8 +67,7 @@
     margin-bottom: 14px;
     position: relative;
     z-index: 1;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0s forwards;
+    animation: fadeUp 0.5s ease 0s both;
   }
 
   .hero-title {
@@ -80,8 +79,7 @@
     margin-bottom: 16px;
     position: relative;
     z-index: 1;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.08s forwards;
+    animation: fadeUp 0.5s ease 0.08s both;
   }
 
   .hero-title span { color: var(--gold); }
@@ -94,8 +92,7 @@
     margin: 0 auto 24px;
     position: relative;
     z-index: 1;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.14s forwards;
+    animation: fadeUp 0.5s ease 0.14s both;
   }
 
   .hero-badges {
@@ -105,8 +102,7 @@
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.2s forwards;
+    animation: fadeUp 0.5s ease 0.2s both;
   }
 
   .hero-badge {
@@ -135,8 +131,7 @@
   /* ─── PROGRESS BAR ─── */
   .progress-bar-wrap {
     margin: 24px 24px 0;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.25s forwards;
+    animation: fadeUp 0.5s ease 0.25s both;
   }
 
   .progress-meta {
@@ -184,8 +179,7 @@
     color: var(--gold);
     padding: 0 24px;
     margin-bottom: 6px;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.3s forwards;
+    animation: fadeUp 0.5s ease 0.3s both;
   }
 
   .section-title {
@@ -196,8 +190,7 @@
     padding: 0 24px;
     margin-bottom: 4px;
     line-height: 1;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.35s forwards;
+    animation: fadeUp 0.5s ease 0.35s both;
   }
 
   .section-desc {
@@ -206,8 +199,7 @@
     padding: 0 24px;
     margin-bottom: 20px;
     line-height: 1.6;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.4s forwards;
+    animation: fadeUp 0.5s ease 0.4s both;
   }
 
   /* ─── PHASE HEADER ─── */
@@ -469,8 +461,7 @@
     align-items: center;
     gap: 12px;
     padding: 28px 24px 16px;
-    opacity: 0;
-    animation: fadeUp 0.5s ease 0.45s forwards;
+    animation: fadeUp 0.5s ease 0.45s both;
   }
 
   .divider-line {
@@ -543,6 +534,15 @@
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [style*="animation"], .hero-handle, .hero-title, .hero-sub, .hero-badges,
+    .progress-bar-wrap, .section-label, .section-title, .section-desc, .divider {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>
 </head>
